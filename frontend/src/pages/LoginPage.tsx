@@ -32,14 +32,14 @@ export function LoginPage() {
     <div style={{
       width: '100%',
       maxWidth: '400px',
-      padding: '2rem',
+      padding: '2.25rem 2rem',
       backgroundColor: 'white',
-      borderRadius: '8px',
-      boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+      borderRadius: '10px',
+      boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
     }}>
-      <h2 style={{ textAlign: 'center', marginBottom: '0.5rem' }}>Přihlášení</h2>
+      <h2 style={{ textAlign: 'center', marginBottom: '0.4rem', color: '#002b49' }}>Přihlášení</h2>
       <p style={{ textAlign: 'center', color: '#6b7280', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
-        Doktorská škola - burza pomoci
+        Doktorská škola – burza pomoci
       </p>
       {error && (
         <div style={{
@@ -84,10 +84,10 @@ export function LoginPage() {
           style={{
             marginTop: '0.5rem',
             padding: '0.75rem',
-            backgroundColor: isSubmitting ? '#9ca3af' : '#2563eb',
+            backgroundColor: isSubmitting ? '#9ca3af' : '#002b49',
             color: 'white',
             border: 'none',
-            borderRadius: '4px',
+            borderRadius: '6px',
             fontWeight: 600,
             cursor: isSubmitting ? 'not-allowed' : 'pointer'
           }}
@@ -97,7 +97,7 @@ export function LoginPage() {
       </form>
       <div style={{ marginTop: '1.5rem', textAlign: 'center', fontSize: '0.9rem', color: '#6b7280' }}>
         Nemáte ještě účet?{' '}
-        <Link to="/registrace" style={{ color: '#2563eb', fontWeight: 600, textDecoration: 'none' }}>
+        <Link to="/registrace" style={{ color: '#002b49', fontWeight: 600, textDecoration: 'none' }}>
           Zaregistrujte se
         </Link>
       </div>

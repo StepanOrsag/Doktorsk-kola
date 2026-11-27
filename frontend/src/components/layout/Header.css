@@ -4,6 +4,7 @@
   color: #ffffff;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 0 1.5rem;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   position: sticky;
@@ -16,4 +17,51 @@
   font-weight: 600;
   color: #ffffff;
   margin: 0;
+}
+
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  margin-right: 0.75rem;
+  line-height: 1;
+}
+
+.header-user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.logout-btn {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .top-header {
+    padding: 0 1rem;
+  }
+
+  .hamburger-btn {
+    display: block;
+  }
+
+  .header-title {
+    font-size: 0.95rem;
+  }
+
+  .header-email {
+    display: none;
+  }
 }

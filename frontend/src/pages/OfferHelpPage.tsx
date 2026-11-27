@@ -13,11 +13,11 @@ export function OfferHelpPage() {
 
   return (
     <div style={{ padding: '0 1rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
         <h2>Nabídka pomoci</h2>
         <button 
           onClick={() => navigate('/pridat-prispevek')}
-          style={{ backgroundColor: '#10b981', color: 'white', padding: '0.5rem 1rem', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 600 }}
+          style={{ backgroundColor: '#002b49', color: 'white', padding: '0.55rem 1.1rem', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 600 }}
         >
           + Přidat příspěvek
         </button>

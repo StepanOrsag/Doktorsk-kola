@@ -57,7 +57,9 @@ export function PostList({ posts, emptyMessage }: PostListProps) {
             borderRadius: '4px',
             border: '1px solid #d1d5db',
             fontSize: '0.9rem',
-            minWidth: '220px',
+            flex: '1 1 180px',
+            minWidth: 0,
+            maxWidth: '100%',
             backgroundColor: 'white',
           }}
         />
@@ -72,6 +74,8 @@ export function PostList({ posts, emptyMessage }: PostListProps) {
             fontSize: '0.9rem',
             backgroundColor: 'white',
             cursor: 'pointer',
+            flex: '1 1 150px',
+            maxWidth: '100%',
           }}
         >
           <option value="">Všechny kategorie</option>
@@ -92,6 +96,8 @@ export function PostList({ posts, emptyMessage }: PostListProps) {
             fontSize: '0.9rem',
             backgroundColor: 'white',
             cursor: 'pointer',
+            flex: '1 1 150px',
+            maxWidth: '100%',
           }}
         >
           <option value="">Všechny typy platby</option>

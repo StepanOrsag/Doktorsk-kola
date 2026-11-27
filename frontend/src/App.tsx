@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Header } from './components/layout/Header';
@@ -14,6 +15,8 @@ import { RegisterPage } from './pages/RegisterPage';
 
 function AppContent() {
   const { isAuthenticated } = useAuth();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   if (!isAuthenticated) {
     return (
       <div style={{
@@ -21,7 +24,8 @@ function AppContent() {
         justifyContent: 'center',
         alignItems: 'center',
         minHeight: '100vh',
-        backgroundColor: '#f3f4f6'
+        padding: '1rem',
+        background: 'linear-gradient(135deg, #002b49 0%, #0f172a 100%)'
       }}>
         <Routes>
           <Route path="/prihlaseni" element={<LoginPage />} />
@@ -33,9 +37,15 @@ function AppContent() {
   }
   return (
     <div className="app-container">
-      <Header />
+      <Header 
+        isMenuOpen={isMobileMenuOpen} 
+        onToggleMenu={() => setIsMobileMenuOpen(prev => !prev)} 
+      />
       <div className="app-body">
-        <Sidebar />
+        <Sidebar 
+          isOpen={isMobileMenuOpen} 
+          onClose={() => setIsMobileMenuOpen(false)} 
+        />
         <main className="app-content">
           <Routes>
             <Route path="/" element={<HomePage />} />

@@ -88,49 +88,49 @@ export function ProfilePage() {
       >
         <h3 style={{ marginTop: 0, marginBottom: '1.25rem', fontSize: '1.1rem' }}>Osobní údaje</h3>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', minWidth: 0 }}>
             <label style={{ fontWeight: 600, fontSize: '0.9rem' }}>Jméno</label>
             <input
               type="text"
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               placeholder="Jan"
-              style={{ padding: '0.6rem', borderRadius: '4px', border: '1px solid #d1d5db' }}
+              style={{ width: '100%', padding: '0.6rem', borderRadius: '4px', border: '1px solid #d1d5db' }}
             />
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', minWidth: 0 }}>
             <label style={{ fontWeight: 600, fontSize: '0.9rem' }}>Příjmení</label>
             <input
               type="text"
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
               placeholder="Novák"
-              style={{ padding: '0.6rem', borderRadius: '4px', border: '1px solid #d1d5db' }}
+              style={{ width: '100%', padding: '0.6rem', borderRadius: '4px', border: '1px solid #d1d5db' }}
             />
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.5rem' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', minWidth: 0 }}>
             <label style={{ fontWeight: 600, fontSize: '0.9rem' }}>E-mail (nelze měnit)</label>
             <input
               type="email"
               disabled
               value={email || ''}
-              style={{ padding: '0.6rem', borderRadius: '4px', border: '1px solid #d1d5db', backgroundColor: '#f3f4f6', color: '#6b7280' }}
+              style={{ width: '100%', padding: '0.6rem', borderRadius: '4px', border: '1px solid #d1d5db', backgroundColor: '#f3f4f6', color: '#6b7280' }}
             />
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', minWidth: 0 }}>
             <label style={{ fontWeight: 600, fontSize: '0.9rem' }}>Telefon</label>
             <input
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+420 123 456 789"
-              style={{ padding: '0.6rem', borderRadius: '4px', border: '1px solid #d1d5db' }}
+              style={{ width: '100%', padding: '0.6rem', borderRadius: '4px', border: '1px solid #d1d5db' }}
             />
           </div>
         </div>
@@ -139,11 +139,11 @@ export function ProfilePage() {
           type="submit"
           disabled={saving}
           style={{
-            backgroundColor: saving ? '#9ca3af' : '#2563eb',
+            backgroundColor: saving ? '#9ca3af' : '#002b49',
             color: 'white',
             padding: '0.65rem 1.5rem',
             border: 'none',
-            borderRadius: '4px',
+            borderRadius: '6px',
             cursor: saving ? 'not-allowed' : 'pointer',
             fontWeight: 600,
           }}
