@@ -9,11 +9,26 @@ interface PostListProps {
   emptyMessage: string;
 }
 
+const PAYMENT_OPTIONS = [
+  { value: '', label: 'Vše', activeClass: 'active-all', dotClass: '' },
+  { value: 'FREE', label: 'Zdarma', activeClass: 'active-free', dotClass: 'payment-dot-free' },
+  { value: 'PAID', label: 'Placené', activeClass: 'active-paid', dotClass: 'payment-dot-paid' },
+  { value: 'AGREEMENT', label: 'Dohodou', activeClass: 'active-agreement', dotClass: 'payment-dot-agreement' },
+] as const;
+
 export function PostList({ posts, emptyMessage }: PostListProps) {
   const { categories } = useCategories();
   const [selectedCategory, setSelectedCategory] = useState<string>('');
   const [selectedPayment, setSelectedPayment] = useState<string>('');
   const [searchTerm, setSearchTerm] = useState<string>('');
+
+  const hasActiveFilters = Boolean(selectedCategory || selectedPayment || searchTerm);
+
+  const resetFilters = () => {
+    setSelectedCategory('');
+    setSelectedPayment('');
+    setSearchTerm('');
+  };
 
   const filteredPosts = posts.filter((post) => {
     const normalizedSearch = searchTerm.trim().toLowerCase();
@@ -29,111 +44,142 @@ export function PostList({ posts, emptyMessage }: PostListProps) {
 
     return matchesSearch && matchesCategory && matchesPayment;
   });
+
+  const getPostsCountLabel = (count: number) => {
+    if (count === 1) return '1 příspěvek';
+    if (count >= 2 && count <= 4) return `${count} příspěvky`;
+    return `${count} příspěvků`;
+  };
+
   return (
-    <div style={{ marginTop: '1.5rem' }}>
-  
-      <div
-        style={{
-          display: 'flex',
-          gap: '1rem',
-          alignItems: 'center',
-          marginBottom: '1rem',
-          flexWrap: 'wrap',
-          backgroundColor: '#f9fafb',
-          padding: '0.75rem 1rem',
-          borderRadius: '6px',
-          border: '1px solid #e5e7eb',
-        }}
-      >
-        <span style={{ fontWeight: 600, fontSize: '0.9rem', color: '#374151' }}>Filtrovat:</span>
+    <div className="post-list-wrapper">
+      <div className="post-filter-panel">
+        <div className="post-filter-top">
+          <div className="search-input-wrapper">
+            <span className="search-input-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </span>
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Hledat podle názvu nebo popisu..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              aria-label="Hledat v příspěvcích"
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                className="search-clear-btn"
+                onClick={() => setSearchTerm('')}
+                aria-label="Vymazat hledaný text"
+                title="Vymazat hledání"
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            )}
+          </div>
 
-        <input
-          type="text"
-          placeholder="Hledat v příspěvcích..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          style={{
-            padding: '0.4rem 0.8rem',
-            borderRadius: '4px',
-            border: '1px solid #d1d5db',
-            fontSize: '0.9rem',
-            flex: '1 1 180px',
-            minWidth: 0,
-            maxWidth: '100%',
-            backgroundColor: 'white',
-          }}
-        />
+          <div className="category-select-wrapper">
+            <span className="category-select-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                <line x1="7" y1="7" x2="7.01" y2="7" />
+              </svg>
+            </span>
+            <select
+              className="category-select"
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              aria-label="Filtrovat podle kategorie"
+            >
+              <option value="">Všechny kategorie</option>
+              {categories.map((cat) => (
+                <option key={cat.postCategoryId} value={cat.postCategoryId}>
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+            <span className="category-select-chevron" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </span>
+          </div>
+        </div>
 
-        <select
-          value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
-          style={{
-            padding: '0.4rem 0.8rem',
-            borderRadius: '4px',
-            border: '1px solid #d1d5db',
-            fontSize: '0.9rem',
-            backgroundColor: 'white',
-            cursor: 'pointer',
-            flex: '1 1 150px',
-            maxWidth: '100%',
-          }}
-        >
-          <option value="">Všechny kategorie</option>
-          {categories.map((cat) => (
-            <option key={cat.postCategoryId} value={cat.postCategoryId}>
-              {cat.name}
-            </option>
-          ))}
-        </select>
+        <div className="post-filter-bottom">
+          <div className="payment-filter-group" role="group" aria-label="Typ platby">
+            <span className="payment-filter-label">Platba:</span>
+            {PAYMENT_OPTIONS.map((opt) => {
+              const isActive = selectedPayment === opt.value;
+              return (
+                <button
+                  key={opt.value || 'all'}
+                  type="button"
+                  onClick={() => setSelectedPayment(opt.value)}
+                  className={`payment-pill ${isActive ? opt.activeClass : ''}`}
+                  aria-pressed={isActive}
+                >
+                  {opt.dotClass && <span className={`payment-dot ${opt.dotClass}`} aria-hidden="true" />}
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
 
-        <select
-          value={selectedPayment}
-          onChange={(e) => setSelectedPayment(e.target.value)}
-          style={{
-            padding: '0.4rem 0.8rem',
-            borderRadius: '4px',
-            border: '1px solid #d1d5db',
-            fontSize: '0.9rem',
-            backgroundColor: 'white',
-            cursor: 'pointer',
-            flex: '1 1 150px',
-            maxWidth: '100%',
-          }}
-        >
-          <option value="">Všechny typy platby</option>
-          <option value="FREE">Zdarma</option>
-          <option value="PAID">Placené</option>
-          <option value="AGREEMENT">Dohodou</option>
-        </select>
-      
-        {(selectedCategory || selectedPayment || searchTerm) && (
-          <button
-            onClick={() => {
-              setSelectedCategory('');
-              setSelectedPayment('');
-              setSearchTerm('');
-            }}
-            style={{
-              padding: '0.4rem 0.75rem',
-              backgroundColor: '#e5e7eb',
-              color: '#374151',
-              border: 'none',
-              borderRadius: '4px',
-              fontSize: '0.85rem',
-              cursor: 'pointer',
-            }}
-          >
-            Zrušit filtry
-          </button>
-        )}
+          <div className="post-filter-meta">
+            <span className="post-results-count">
+              {hasActiveFilters
+                ? `Zobrazeno ${filteredPosts.length} z ${posts.length}`
+                : getPostsCountLabel(posts.length)}
+            </span>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className="filter-reset-btn"
+                onClick={resetFilters}
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+                Zrušit filtry
+              </button>
+            )}
+          </div>
+        </div>
       </div>
 
       {filteredPosts.length === 0 ? (
-        <p style={{ color: '#6b7280', marginTop: '1rem' }}>
-          {posts.length === 0
-            ? emptyMessage
-            : 'Žádné příspěvky neodpovídají zvoleným filtrům.'}
-        </p>
+        <div className="post-empty-state">
+          <div className="post-empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </div>
+          <p>
+            {posts.length === 0
+              ? emptyMessage
+              : 'Žádné příspěvky neodpovídají zvoleným filtrům.'}
+          </p>
+          {posts.length > 0 && hasActiveFilters && (
+            <button
+              type="button"
+              className="post-empty-reset-btn"
+              onClick={resetFilters}
+            >
+              Zrušit všechny filtry
+            </button>
+          )}
+        </div>
       ) : (
         <div className="post-table-container">
           <div className="post-table-header">
