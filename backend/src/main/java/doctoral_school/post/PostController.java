@@ -32,6 +32,11 @@ public class PostController {
         return postService.addPost(postDTO, principal.getName());
     }
 
+    @PutMapping("/{id}")
+    public PostDTO updatePost(@PathVariable Long id, @RequestBody PostDTO postDTO, Principal principal){
+        return postService.updatePost(id, postDTO, principal.getName());
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletePost(@PathVariable Long id, Principal principal){
         postService.deletePost(id, principal.getName());

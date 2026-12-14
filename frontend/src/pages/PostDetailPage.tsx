@@ -50,16 +50,24 @@ export function PostDetailPage() {
     </button>
  
     <div className="post-detail-card">
-      {/* Hlavička s názvem a tlačítkem smazat */}
+      {/* Hlavička s názvem a akcemi autora */}
       <div className="post-detail-header">
         <h2 className="post-detail-title">{post.name}</h2>
         {isAuthor && (
-          <button
-            onClick={handleDelete}
-            className="post-detail-delete-btn"
-          >
-            Smazat příspěvek
-          </button>
+          <div className="post-detail-actions">
+            <button
+              onClick={() => navigate(`/upravit-prispevek/${post.postId}`)}
+              className="post-detail-edit-btn"
+            >
+              Upravit příspěvek
+            </button>
+            <button
+              onClick={handleDelete}
+              className="post-detail-delete-btn"
+            >
+              Smazat příspěvek
+            </button>
+          </div>
         )}
       </div>
 

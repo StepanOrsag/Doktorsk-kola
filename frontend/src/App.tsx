@@ -9,6 +9,7 @@ import { SeekHelpPage } from './pages/SeekHelpPage';
 import { CollaborationPage } from './pages/CollaborationPage';
 import { PostDetailPage } from './pages/PostDetailPage';
 import { CreatePostPage } from './pages/CreatePostPage';
+import { EditPostPage } from './pages/EditPostPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
@@ -54,6 +55,7 @@ function AppContent() {
             <Route path="/nabidka-spoluprace" element={<CollaborationPage />} />
             <Route path="/prispevek/:id" element={<PostDetailPage />} />
             <Route path="/pridat-prispevek" element={<CreatePostPage />} />
+            <Route path="/upravit-prispevek/:id" element={<EditPostPage />} />
             <Route path="/profil" element={<ProfilePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

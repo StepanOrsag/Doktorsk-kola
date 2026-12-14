@@ -39,6 +39,26 @@ export async function createPost(postData: Omit<Post, 'postId'>): Promise<Post> 
   return response.json();
 }
 
+export async function updatePost(id: string | number, postData: Omit<Post, 'postId'>): Promise<Post> {
+  const token = localStorage.getItem('jwt_token');
+
+  const response = await fetch(`/posts/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify(postData),
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(errorText || 'Chyba při úpravě příspěvku.');
+  }
+
+  return response.json();
+}
+
 export async function deletePost(id: string | number): Promise<void> {
   const token = localStorage.getItem('jwt_token');
 
